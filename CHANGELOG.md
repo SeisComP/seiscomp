@@ -2,6 +2,35 @@
 
 All notable changes to SeisComP are documented here.
 
+## 7.5.1
+
+-   trunk
+    -   Update MLc documentation.
+    -   Fix wrong handling of parametric H and c6.
+    -   Fix warning "socket read returned no data" with HTTP client.
+-   scautoloc
+    -   Fix segfault with --ep if a pick of an amplitude cannot be found.
+-   scevent
+    -   Improve event-id-sync
+        -   A secondary instance now collects picks referenced through arrvivals
+            and sends them along with event id requests to the main instance.
+        -   A main instance now honors `eventAssociation.maximumMatchingArrivalTimeDiff`
+            when matching origins against reserved and persisted eventIDs. Picks are then
+            compared by network, station, phase and pick time, as for regular
+            event association, instead of by pick publicID. This lets reservations
+            match origins built from picks of another system, whose pick publicIDs
+            never match.
+-   fdsnws
+    -   Support eduperson_entitlement in JWT.
+-   fdsnxml2inv
+    -   Use "count" with FDSNXML as recommended by FDSN.
+-   GUI
+    -   Fix description w.r.t. `eventlist.highlight`.
+-   scconfig
+    -   Fix crash.
+-   scrttv
+    -   Support stream regions crossing the dateline.
+
 ## 7.5.0
 
 ```SC_API_VERSION 17.5.0```
@@ -104,6 +133,7 @@ All notable changes to SeisComP are documented here.
                Unfortunately, this change was not clearly announced during the
                release of version 7.0, so we are using this release note to
                address it.
+
                Furthermore the LOCSAT code has been fixed to properly initialize
                variables and to correctly read travel-time tables. This change
                can lead to different locations when existing locations are
@@ -332,7 +362,7 @@ All notable changes to SeisComP are documented here.
         servers do not support the latter but all servers tested support
         LF only.
     -   Disable usage of backazimuth and slowness by default in LOCSAT
-        locator. It needs to enabled explicitely with
+        locator. It needs to enabled explicitly with
         ```
         LOCSAT.usePickBackazimuth = true
         LOCSAT.usePickSlowness = true
@@ -343,7 +373,7 @@ All notable changes to SeisComP are documented here.
         S picks even without P picks (not detections).
 -   scevent
     -   In contrast to previous versions, `-O` and `-E` sent updates
-        unless `--test` is explicitely given. Previous versions never
+        unless `--test` is explicitly given. Previous versions never
         sent updates in combination with those options.
 -   sceplog
     -   Remove explicit newline rendering which can interfer with
@@ -353,7 +383,7 @@ All notable changes to SeisComP are documented here.
         is being used, thanks to Mathijs Koymans / KNMI.
 -   scxmldump
     -   Only disable messaging connection if database URI is given
-        explicitely otherwise the messaging connection is used to
+        explicitly otherwise the messaging connection is used to
         retrieve the database connection.
 -   fdsnxml2inv
     -   Add support for partial restricted status.
@@ -403,7 +433,7 @@ All notable changes to SeisComP are documented here.
 -   scconfig
     -   Update parameter tooltip after its value has changed.
 -   scmvx
-    -   Reset view with ctrl+n rather than just n.
+    -   Reset view with Ctrl+N rather than just N.
     -   Render beachballs on balls if focal mechanism is available.
 -   scart
     -   Fix possible exception when data for a particular requested time
@@ -438,7 +468,7 @@ All notable changes to SeisComP are documented here.
 -   scinv
     -   Fix logging of source files when checking overlapping epochs.
 -   GUI
-    -   Add pause/resume button to log manager.
+    -   Add pause/resume button to LogManager.
 -   scolv
     -   Show evaluation status in pick tooltip.
     -   Show pick comments in pick tooltip.
@@ -467,8 +497,8 @@ All notable changes to SeisComP are documented here.
     -   Enable empty database URLs again. This is especially important
         when using commandline options such as `-d postgresql://`.
 -   GUI
-    -   Disable logmanager context menu to hide the toolbar. Otherwise
-        it cannot be restored without touching the config file.
+    -   Disable LogManager context menu to hide the toolbar. Otherwise
+        it cannot be restored without touching the configuration file.
 
 ## 7.1.0
 
@@ -538,7 +568,7 @@ All notable changes to SeisComP are documented here.
 -   scbulletin
     -   Fix scautoloc3 output if depth is zero.
 -   scautopick
-    -   Add support for addtional publicIDPattern tokens.
+    -   Add support for additional publicIDPattern tokens.
 -   scevent
     -   Populate "region name" with custom regions only if `populateFERegion=true`.
 -   scconfig
@@ -660,18 +690,18 @@ custom database scripts which rely on it. Please be aware of that change.
     -   Log each SQLite3 statement to debug if "debug" option is passed to URL.
     -   Add Catalog support to datamodel.
     -   Add options attribute to description of configuration parameters which
-        can be be evaluated, e.g. by scconfig.
+        can be be evaluated, e.g., by scconfig.
     -   Output proxy recordstream URL if dec:// or resample:// is being used.
     -   Fix crash in dec:// and resample:// if a record without data is received.
     -   Add support for custom logging output implementations through plugins.
-    -   Remove BSON support.
+    -   Remove BSON support and libbson dependency.
     -   Remove Arclink RecordStream support.
     -   Corrected Flinn-Engdahl region names and unnecessary and inconsistent
         abbreviations.
     -   Add support for miniSEED in version 3
         (<https://docs.fdsn.org/projects/miniseed3/en/latest/>) by most modules.
     -   Add process manager which is available in all GUIs triggering external
-        process. The feature is currently only available with the new custom
+        processes. The feature is currently only available with the new custom
         actions.
 -   mainx
     -   Add new software repository for new modules and plugins developed
@@ -698,16 +728,15 @@ custom database scripts which rely on it. Please be aware of that change.
         `maxDist`, `minDepth` and `maxDepth`.
 
         ```
-
         amplitudes.MLv.maxDist = 8deg
         amplitudes.MLv.maxDepth = 80km
-
         ```
+
     -   Support amplitude data conversion without `enableResponses = true`,
-        e.g. when computing amplitudes on acceleration data. This implicitly
+        e.g., when computing amplitudes on acceleration data. This implicitly
         includes support for amplitude updates for such data.
     -   Disable amplitude computation if regions are configured but all are disabled.
-    -   Check mb/mB distance and depths limits in setup for amplitudes and
+    -   Check mb/mB distance and depth limits in setup for amplitudes and
         magnitudes.
     -   MLc:
         -   Add correction terms `c6` und `H` for considering vertical distance.
@@ -760,12 +789,10 @@ custom database scripts which rely on it. Please be aware of that change.
     -   Add more options to control initial picker behavior.
 
         ```
-
         picker.rotation = ZRT
         picker.unit = Velocity
         picker.limitFilterToZoomTrace = true
         olv.loadAdditionalStations = true
-
         ```
 
     -   Increase precision to milliseconds for the following picker configuration
@@ -817,11 +844,11 @@ custom database scripts which rely on it. Please be aware of that change.
     -   Add option `-x` to wipe out all child objects of a public object from
         database. This option might make the most sense on `Inventory`,
         `EventParameters` or `Config`.
-        ```
 
+        ```
         $ scdb -d localhost -x Inventory
-
         ```
+
 -   scevent
     -   Add command-line option `--formatted` for generating formatted XML along
         with `--ep`.
@@ -870,7 +897,7 @@ custom database scripts which rely on it. Please be aware of that change.
 -   scwfparam
     -   Add support for custom list of periods.
 -   LOCSAT
-    -   Rewrite old code to support reentrant processing and dynamic station
+    -   Rewrite old code to support re-entrant processing and dynamic station
         count.
     -   Improve performance.
     -   Add PKiKP and PKIKP phases.
@@ -3126,3 +3153,4 @@ Breaking changes:
 -   The user configuration directory is now `.seiscomp` and not `.seiscomp3`.
 -   C++ compilation requires a compiler that supports at least the C++11
     standard.
+
